@@ -1,131 +1,256 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" href="./meu-portfolio/style-css/style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=MuseoModerno:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-    <title>Meu portfólio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>João Pedro Cabral · Desenvolvedor Full-stack</title>
+  <meta name="description" content="Portfólio de João Pedro Cabral: system design, filas em PostgreSQL, RAG, agentes de IA e plataformas multi-tenant.">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/style.css">
 </head>
-<body onload="age()" id="dark-body">
-    <header>
-        <nav id="nav">
-
-            <a href="index.html" class="title">Meu Portfólio</a>
-
-            <button class="btn-mobile" id="btnMobile">
-                <img src="./meu-portfolio/images/icone-menu.png" alt="">
-            </button>
-
-            <ul>
-                <li><a href="https://www.linkedin.com/in/joao-pedro-cabral-sp" target="_blank">LinkedIn</a></li>
-                <li><a href="https://github.com/joaopedrocabral-sp" target="_blank">Github</a></li>
-                <li><a href="mailto:jpdrcbrl@gmail.com" target="_blank">E-mail</a> </li>
-            </ul>
-
-            <button type="button" id="theme">Dark Mode</button>
-
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a href="#top" class="logo">João<span>.</span>dev</a>
+      <div class="side">
+        <nav>
+        <ul>
+          <li><a href="#destaques">Destaques</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#infra">Infra</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
         </nav>
-    </header>
-    <main id="dark-main">
-        <section class="center">
-            <section class="curriculum" id="dark-curriculum">
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro/escuro"><span class="moon">☾</span><span class="sun">☀</span></button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
 
-                <div class="apresentation"> 
-                    <img src="./meu-portfolio/images/foto-joao.jpg" alt="Fotografia do João, dono do site e do portfólio.">
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Itapira, SP · Full-stack</span>
+          <h1>Sistemas distribuídos e <em>IA</em> que funcionam em produção.</h1>
+          <p class="lead">Sou João Pedro Cabral. Projeto e construo backends confiáveis: filas, concorrência, multi-tenancy, RAG e agentes de IA. Todos os projetos abaixo foram desenvolvidos por mim, com apoio de IA.</p>
+          <div class="cta">
+            <a class="btn primary" href="#destaques">Ver projetos</a>
+            <a class="btn ghost" href="https://github.com/joaopedrocabral-sp" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/joao-pedro-cabral-sp" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <img class="avatar" src="./images/foto-joao.jpg?v=4" alt="Foto de João Pedro Cabral">
+      </div>
+    </section>
 
-                    <div class="apresentation-text">
-                        <h2>João Pedro Cabral</h2>
-                        <h3>Desenvolvedor Front-end</h3>
-                        <h4 id="age">Anos</h4>
-                        <h4>Itapira - SP</h4>
-                    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>Sistemas completos</b><span>Criei um CRM com 37 módulos em 12 semanas: painel, WhatsApp, site e deploy automático.</span></div>
+        <div class="stat"><b>Inteligência artificial</b><span>Agentes de IA que conversam com clientes no WhatsApp e consultam a base de conhecimento da empresa.</span></div>
+        <div class="stat"><b>Código aberto</b><span>Uma biblioteca minha está publicada no npm, e qualquer desenvolvedor pode instalar e usar.</span></div>
+        <div class="stat"><b>Infraestrutura</b><span>Cuido dos servidores Linux: atualizações, deploy e ajuste fino do banco de dados.</span></div>
+        <div class="stat"><b>Backend confiável</b><span>Filas de tarefas e banco de dados pensados para continuar funcionando quando algo falha.</span></div>
+      </div>
+    </div>
+
+    <section class="block" id="destaques">
+      <div class="wrap">
+        <p class="kicker">Destaques</p>
+        <h2>System design na prática</h2>
+        <p class="sub">Duas bibliotecas que nasceram dentro de um produto real (o Agents Factory) e foram extraídas como pacotes independentes.</p>
+
+        <article class="feature reveal">
+          <div>
+            <span class="tag">Biblioteca · TypeScript</span>
+            <h3>PG Stage Queue</h3>
+            <p>Fila de jobs at-least-once usando só PostgreSQL. O job é uma linha da sua própria tabela de domínio, sem schema imposto e sem Redis ou broker.</p>
+            <ul class="points">
+              <li><strong>Concorrência segura:</strong> <code>UPDATE ... FOR UPDATE SKIP LOCKED</code> deixa vários workers rodarem sem pegar o mesmo job.</li>
+              <li><strong>Lease com heartbeat e fencing token:</strong> se o worker cai, outro assume, e o resultado de um worker antigo é descartado.</li>
+              <li><strong>Retry com backoff persistido</strong> no banco e hook de falha na mesma transação.</li>
+              <li><strong>Ordem por grupo</strong> com índice único parcial: 0 violações, contra 20 em 20 rodadas sem o índice.</li>
+              <li>120 testes (71 de integração em Postgres real), 1 dependência (<code>pg</code>), CI com Postgres 18.</li>
+            </ul>
+            <div class="chips"><span class="chip">TypeScript</span><span class="chip">PostgreSQL 18</span><span class="chip">SKIP LOCKED</span><span class="chip">idempotência</span></div>
+          </div>
+          <div class="diagram" aria-label="Fluxo de um job pela fila">
+            <small>Ciclo de um estágio</small>
+            <div class="flow"><span class="node">from</span><span class="arrow">→</span><span class="node hl">working</span><span class="arrow">→</span><span class="node">final</span></div>
+            <pre class="snip"><span class="c">-- aquisição atômica</span>
+<span class="k">UPDATE</span> orders
+   <span class="k">SET</span> status = <span class="k">'working'</span>,
+       attempts = attempts + 1,   <span class="c">-- fencing</span>
+       lease_until = now() + interval
+ <span class="k">WHERE</span> id = (
+   <span class="k">SELECT</span> id <span class="k">FROM</span> orders
+    <span class="k">WHERE</span> status = <span class="k">'from'</span>
+    <span class="k">FOR UPDATE SKIP LOCKED</span> <span class="k">LIMIT</span> 1
+ ) <span class="k">RETURNING</span> *;</pre>
+            <small>Ilustração simplificada do mecanismo, não é o código exato.</small>
+          </div>
+        </article>
+
+        <article class="feature reveal">
+          <div>
+            <span class="tag">npm · MIT</span>
+            <h3>Markdown Header Chunker</h3>
+            <p>Biblioteca TypeScript para RAG que divide Markdown por headings e mantém o caminho de títulos em cada chunk (<code>Guia &gt; Instalação &gt; Linux</code>). O embedding "sabe" de onde veio o trecho.</p>
+            <ul class="points">
+              <li>Seções grandes são divididas em fronteiras de bloco: parágrafo, lista, tabela e code block (com fences e cabeçalho de tabela preservados).</li>
+              <li><strong>29x mais rápida</strong> em linhas gigantes (41,3 s para 1,4 s em uma linha de 200 KB), medido por benchmark reproduzível.</li>
+              <li>Tokenizer plugável, overlap sem cruzar seções, 62 testes e 1 dependência.</li>
+              <li>Publicada com trusted publishing (OIDC) e provenance, sem token de longa duração.</li>
+            </ul>
+            <div class="chips"><span class="chip">TypeScript</span><span class="chip">RAG</span><span class="chip">js-tiktoken</span><span class="chip">npm</span></div>
+            <div class="links">
+              <a href="https://www.npmjs.com/package/markdown-header-chunker" target="_blank" rel="noopener">npm ↗</a>
+              <a href="https://github.com/joaopedrocabral-sp/markdown-header-chunker" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+          <div class="diagram" aria-label="Entrada e saída do chunker">
+            <div class="io">
+              <div class="box">
+                <span class="label">Entrada · Markdown</span>
+                <pre class="snip"># Guia
+## Instalação
+### Linux
+Rode o script de setup.
+
+### macOS
+Use o Homebrew.</pre>
+              </div>
+              <span class="mid">→</span>
+              <div class="box">
+                <span class="label out">Saída · 2 chunks</span>
+                <div class="chunks">
+                  <div class="chunk"><b>Guia &gt; Instalação &gt; Linux</b>Rode o script de setup.</div>
+                  <div class="chunk"><b>Guia &gt; Instalação &gt; macOS</b>Use o Homebrew.</div>
                 </div>
+              </div>
+            </div>
+            <div class="flow"><span class="node">linha de 200 KB</span><span class="arrow">41,3 s →</span><span class="node hl">1,4 s</span></div>
+            <small>Exemplo ilustrativo. Cada chunk sai com o caminho de headings no início.</small>
+          </div>
+        </article>
+      </div>
+    </section>
 
-                <hr>
+    <section class="block" id="projetos">
+      <div class="wrap">
+        <p class="kicker">Plataformas</p>
+        <h2>Produtos completos</h2>
+        <p class="sub">Sistemas maiores, com banco, filas, IA e deploy. Os repositórios destes três são privados.</p>
 
-                <div class="text-informations">
-                    <div class="habilities">
-                        <h2>Habilidades</h2>
-                        <p>Empreendedorismo, Metodoligias Ágeis, HTML Semântico, Responsividade, <a href="https://www.efset.org/cert/rNuW2M" target="_blank">Inglês Avançado</a></p>
-                       
-                        
-                    </div>
-                    <div class="tecnologies">
-                        <h2>Tecnologias</h2>
-                        <p>HTML, CSS, JAVASCRIPT</p>
-                    </div>
-                    <div class="studying">
-                        <h2>Em estudo</h2>
-                        <p>REACT</p>
-                    </div>
-                    <div class="hobbies">
-                        <h2>Hobbies</h2>
-                        <p>Ler livros. Os mais marcantes para mim são: "A Startup Enxuta", "Como Fazer Amigos e Influenciar Pessoas" e "Sobre a Brevidade da Vida".</p>
-                        <p>Jogar games no PC, principalmente Warzone e Rainbow Six Siege.</p>
-                    </div>
-                </div>
-        
-            </section>
-            <section class="projects">
-                <h2>Meus Principais Projetos</h2>
-                <div class="itens">
+        <div class="grid">
+          <article class="card reveal">
+            <span class="tag">CRM multi-tenant</span>
+            <h3>GrowzyOS</h3>
+            <p>CRM com atendente de IA no WhatsApp (LangChain, RAG com pgvector e handoff humano). Tudo filtrado por <code>organizationId</code>, eventos via outbox transacional e deploy automatizado por tag no Docker Swarm, com rollback.</p>
+            <p style="margin-top:10px"><strong>37</strong> módulos · <strong>~413</strong> endpoints · <strong>125</strong> tabelas · <strong>~12,9 mil</strong> casos de teste · 12 semanas</p>
+            <div class="chips"><span class="chip">Node.js</span><span class="chip">React</span><span class="chip">PostgreSQL</span><span class="chip">Docker Swarm</span></div>
+          </article>
 
-                    <div class="item">
-                        <img src="./meu-portfolio/images/clone-spotify.png"
-                            alt="Imagem de um site feito por mim, onde me inspirei no site do Spotify.">
-                        <div class="overlay">
-                            <a href="https://github.com/joaopedrocabral-sp/joaopedrocabral-sp.github.io/tree/main/clone-spotify"
-                                target="_blank"><button>Ver Código</button></a>
-                            <a href="./clone-spotify.html" target="_blank"><button>Ver Página</button></a>
-                        </div>
-                    </div>
-                    <div class="project-information">
-                        <h3>Clone do Spotify</h3>
-                        <p>Criei esse projeto me baseando no site do Spotify. Ele é todo responsivo para qualquer dispositivo.
-                            Usei SCSS (SASS) para facilitar a criação do CSS, usando variáveis para as cores. E para criação do
-                            botão de menu mobile, utilizei um pequeno código javascript.</p>
-                    </div>
-                
-                    <div class="item">
-                        <img src="./meu-portfolio/images/controle-despesas-site.png"
-                            alt="Imagem do site feito para controle de despesas, nele tem os campos para adicionar o valor e o nome da operação, e uma lista suspensa para escolher se é uma entrada ou saída.">
-                        <div class="overlay">
-                            <a href="https://github.com/joaopedrocabral-sp/joaopedrocabral-sp.github.io/tree/main/controle-despesa" target="_blank"><button>Ver Código</button></a>
-                            <a href="./controle-de-despesas.html" target="_blank"><button>Ver Página</button></a>
-                        </div>
-                    </div>
-                    <div class="project-information">
-                        <h3>Controle de Despesas</h3>
-                        <p>Criei esse projeto para estudar e reforçar conteúdos aprendidos de javascript. Usei o LocalStorage para armazenar os
-                            dados que forem inseridos pela pessoa no site.</p>
-                    </div>
+          <article class="card reveal">
+            <span class="tag">Agentes de IA</span>
+            <h3>Agents Factory</h3>
+            <p>Plataforma multi-tenant de agentes montados em tempo de execução a partir do banco: ferramentas HTTP, subagentes, handoff e memória com checkpoint no PostgreSQL (LangGraph). Três canais: WhatsApp, Chatwoot e web-chat.</p>
+            <p style="margin-top:10px">RAG com pgvector (HNSW) · billing por tokens · BYOK · guard contra prompt injection</p>
+            <div class="chips"><span class="chip">LangGraph</span><span class="chip">pgvector</span><span class="chip">OpenRouter</span><span class="chip">React</span></div>
+          </article>
 
-                    <div class="item">
-                        <img src="./meu-portfolio/images/consultaCEP.png"
-                            alt="Imagem de um site feito por mim, onde me inspirei no site do Spotify.">
-                        <div class="overlay">
-                            <a href="https://github.com/joaopedrocabral-sp/joaopedrocabral-sp.github.io/tree/main/consultaCEP" target="_blank"><button>Ver Código</button></a>
-                            <a href="./consultaCEP.html" target="_blank"><button>Ver Página</button></a>
-                        </div>
-                    </div>
-                    <div class="project-information">
-                        <h3>Busca CEP</h3>
-                        <p>Criei esse projeto para reforçar o aprendizado de consumo de API's.</p>
-                    </div>
+          <article class="card reveal">
+            <span class="tag">Pipeline agentic</span>
+            <h3>Site Factory</h3>
+            <p>Gera sites com IA: briefing, plano aprovado por humano, código escrito por agente dentro de um sandbox Docker (sem rede, seccomp, limites de recursos), QA no browser com Playwright e revisão visual multimodal, com autocorreção em até 3 ciclos.</p>
+            <p style="margin-top:10px">2 grafos LangGraph · snapshots imutáveis com hash · <strong>149</strong> casos de teste · 28 dias</p>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip">LangGraph</span><span class="chip">Playwright</span><span class="chip">Docker</span></div>
+          </article>
+        </div>
 
-                </div>
-            </section>
-        </section>
-    </main>
-    <script src="./meu-portfolio/js/navbarMobile.js"></script>
-    <script src="./meu-portfolio/js/age.js"></script>
-    <script src="./meu-portfolio/js/darkmode.js"></script>
+        <article class="feature reveal">
+          <div>
+            <span class="tag">Decisões de arquitetura</span>
+            <h3>O que eu priorizo ao projetar</h3>
+            <ul class="points">
+              <li><strong>Banco como fonte da verdade:</strong> filas, outbox e checkpoints no PostgreSQL, com menos peças para operar.</li>
+              <li><strong>Falha é o caso normal:</strong> lease, fencing token, retry com backoff e dead-letter.</li>
+              <li><strong>Código de LLM é não confiável:</strong> sandbox sem rede e um único broker com acesso ao Docker socket.</li>
+              <li><strong>Custo de IA sob controle do app:</strong> <code>maxRetries: 0</code> nos modelos, custo por projeto e tracing.</li>
+            </ul>
+          </div>
+          <div class="diagram">
+            <small>Como os projetos se conectam</small>
+            <div class="flow"><span class="node hl">Agents Factory</span></div>
+            <div class="flow"><span class="arrow">↳</span><span class="node">PG Stage Queue</span></div>
+            <div class="flow"><span class="arrow">↳</span><span class="node">Markdown Header Chunker</span></div>
+            <small>A fila e o chunker nasceram no produto e viraram pacotes.</small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="infra">
+      <div class="wrap">
+        <p class="kicker">Infraestrutura</p>
+        <h2>Eu também cuido de onde o sistema roda</h2>
+        <p class="sub">Não paro no código: administro os servidores dos sistemas que construo, e já fiz isso em mais de um sistema.</p>
+        <article class="feature reveal">
+          <div>
+            <ul class="points">
+              <li><strong>Servidores Linux:</strong> atualizações, segurança e manutenção do dia a dia.</li>
+              <li><strong>Deploy:</strong> publicação automatizada com GitHub Actions, Docker Swarm e Traefik, com rollback quando algo dá errado.</li>
+              <li><strong>PostgreSQL:</strong> otimização e ajuste fino (tuning) do banco para aguentar mais carga.</li>
+              <li><strong>PgBouncer:</strong> pool de conexões para o banco responder melhor com muitos acessos ao mesmo tempo.</li>
+            </ul>
+            <div class="chips"><span class="chip">Linux</span><span class="chip">PostgreSQL tuning</span><span class="chip">PgBouncer</span><span class="chip">Docker Swarm</span><span class="chip">Traefik</span><span class="chip">CI/CD</span></div>
+          </div>
+          <div class="diagram">
+            <small>Caminho de uma conexão</small>
+            <div class="flow"><span class="node">App</span><span class="arrow">→</span><span class="node hl">PgBouncer</span><span class="arrow">→</span><span class="node">PostgreSQL</span></div>
+            <small>O PgBouncer reaproveita poucas conexões reais com o banco para atender muitos clientes, o que reduz o consumo de memória e de CPU do Postgres.</small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="stack">
+      <div class="wrap">
+        <p class="kicker">Stack</p>
+        <h2>Ferramentas que uso</h2>
+        <div class="stack">
+          <div><h4>Backend e dados</h4><div class="chips" style="margin:0"><span class="chip">Node.js</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">pgvector</span><span class="chip">Outbox</span></div></div>
+          <div><h4>IA</h4><div class="chips" style="margin:0"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">OpenRouter</span><span class="chip">LangSmith</span><span class="chip">Whisper / OCR</span></div></div>
+          <div><h4>Frontend</h4><div class="chips" style="margin:0"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Astro</span><span class="chip">HTML / CSS / JS</span></div></div>
+          <div><h4>Infra e qualidade</h4><div class="chips" style="margin:0"><span class="chip">Linux</span><span class="chip">PgBouncer</span><span class="chip">Docker Swarm</span><span class="chip">Traefik</span><span class="chip">GitHub Actions</span><span class="chip">GHCR</span><span class="chip">Playwright</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="wrap">
+        <p class="kicker">Contato</p>
+        <h2>Vamos conversar?</h2>
+        <p class="sub" style="margin:0 auto">Aberto a conversas sobre backend, system design e IA aplicada.</p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:joaopcabral2004@outlook.com">joaopcabral2004@outlook.com</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/joao-pedro-cabral-sp" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/joaopedrocabral-sp" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="./js/main.js"></script>
 </body>
 </html>
